@@ -1,18 +1,18 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
-import StarWarsIntro   from './StarWarsIntro';
-import HeroSection     from './HeroSection';
-import WorkSection     from './WorkSection';
+import HeroSection      from './HeroSection';
+import WorkSection      from './WorkSection';
+import ProjectsSection  from './ProjectsSection';
+import SkillsSection    from './SkillsSection';
 import EducationSection from './EducationSection';
-import SkillsSection   from './SkillsSection';
-import LifeSection     from './LifeSection';
-import ContactSection  from './ContactSection';
+import LifeSection      from './LifeSection';
+import ContactSection   from './ContactSection';
 import { globalStyles } from './styles';
 
 type Theme = 'dark' | 'light';
-type Nav   = 'home' | 'work' | 'education' | 'skills' | 'life' | 'contact';
+type Nav   = 'home' | 'work' | 'projects' | 'skills' | 'education' | 'life' | 'contact';
 
-const NAV_ITEMS: Nav[] = ['home', 'work', 'education', 'skills', 'life', 'contact'];
+const NAV_ITEMS: Nav[] = ['home', 'work', 'projects', 'skills', 'education', 'life', 'contact'];
 
 // Generate stars once at module level
 const SITE_STARS = Array.from({ length: 80 }, (_, i) => {
@@ -29,39 +29,33 @@ const SITE_STARS = Array.from({ length: 80 }, (_, i) => {
   };
 });
 
-export default function Portfolio() {
-  const [introOver,    setIntroOver]    = useState(false);
-  const [introStarted, setIntroStarted] = useState(false);
-
-  useEffect(() => {
-    const t1 = setTimeout(() => setIntroStarted(true), 400);
-    const t2 = setTimeout(() => setIntroOver(true), 20000);
-    return () => { clearTimeout(t1); clearTimeout(t2); };
-  }, []);
-
-  if (!introOver) return (
-    <StarWarsIntro onSkip={() => setIntroOver(true)} started={introStarted} />
-  );
-  return <MainSite />;
+function readTheme(): Theme {
+  try {
+    return localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+  } catch {
+    return 'dark';
+  }
 }
 
-function MainSite() {
-  const [theme, setTheme] = useState<Theme>('dark');
+export default function Portfolio() {
+  const [theme, setTheme] = useState<Theme>(readTheme);
   const [active, setActive] = useState<Nav>('home');
   const dark = theme === 'dark';
 
   const homeRef      = useRef<HTMLElement>(null);
   const workRef      = useRef<HTMLElement>(null);
-  const educationRef = useRef<HTMLElement>(null);
+  const projectsRef  = useRef<HTMLElement>(null);
   const skillsRef    = useRef<HTMLElement>(null);
+  const educationRef = useRef<HTMLElement>(null);
   const lifeRef      = useRef<HTMLElement>(null);
   const contactRef   = useRef<HTMLElement>(null);
 
   const refs: Record<Nav, React.RefObject<HTMLElement | null>> = {
     home:      homeRef,
     work:      workRef,
-    education: educationRef,
+    projects:  projectsRef,
     skills:    skillsRef,
+    education: educationRef,
     life:      lifeRef,
     contact:   contactRef,
   };
@@ -70,6 +64,10 @@ function MainSite() {
     setActive(s);
     refs[s].current?.scrollIntoView({ behavior: 'smooth' });
   }
+
+  useEffect(() => {
+    try { localStorage.setItem('theme', theme); } catch { /* storage unavailable */ }
+  }, [theme]);
 
   useEffect(() => {
     const obs = new IntersectionObserver(
@@ -99,6 +97,16 @@ function MainSite() {
       transition: 'background .3s, color .3s',
     }}>
       <style>{globalStyles(dark)}</style>
+      <style>{`
+        .site-nav { padding: 14px 48px; }
+        .nav-links { display:flex; gap:4px; align-items:center; overflow-x:auto; scrollbar-width:none; }
+        .nav-links::-webkit-scrollbar { display:none; }
+        .nav-link { padding:7px 14px; font-size:10px; letter-spacing:2px; white-space:nowrap; }
+        @media (max-width: 820px) {
+          .site-nav { padding: 10px 14px; gap: 10px; }
+          .nav-link { padding:6px 8px; font-size:9px; letter-spacing:1px; }
+        }
+      `}</style>
 
       {/* Grain */}
       <div className="grain pointer-events-none z-0"/>
@@ -121,33 +129,35 @@ function MainSite() {
       <div className="orb pointer-events-none z-0" style={{ width:440,height:440,background:dark?'rgba(107,58,31,.07)':'rgba(107,58,31,.05)',top:'58%',left:'-8%' }}/>
 
       {/* Nav */}
-      <nav style={{
+      <nav className="site-nav" style={{
         position:'fixed', top:0, left:0, right:0, zIndex:100,
         display:'flex', justifyContent:'space-between', alignItems:'center',
-        padding:'14px 48px',
         backdropFilter:'blur(20px)', WebkitBackdropFilter:'blur(20px)',
         background: dark ? 'rgba(14,9,5,.80)' : 'rgba(245,237,226,.82)',
         borderBottom:'1px solid var(--border)',
         transition:'background .3s',
       }}>
-        <div style={{
-          fontFamily:"'Playfair Display',serif",
-          fontSize:22, fontWeight:900,
-          color:'var(--gold)', fontStyle:'italic',
-        }}>
+        <button
+          onClick={() => scrollTo('home')}
+          style={{
+            fontFamily:"'Playfair Display',serif",
+            fontSize:22, fontWeight:900,
+            color:'var(--gold)', fontStyle:'italic',
+            background:'none', border:'none', cursor:'pointer', flexShrink:0,
+          }}
+        >
           KT
-        </div>
+        </button>
 
-        <div style={{ display:'flex', gap:4, alignItems:'center' }}>
+        <div className="nav-links">
           {NAV_ITEMS.map(s => (
-            <button key={s} onClick={() => scrollTo(s)} style={{
+            <button key={s} className="nav-link" onClick={() => scrollTo(s)} style={{
               fontFamily:"'JetBrains Mono',monospace",
-              fontSize: 10, letterSpacing:'2px',
               textTransform:'uppercase',
               color: active === s ? 'var(--gold)' : 'var(--muted)',
               background: active === s ? 'rgba(200,129,58,.1)' : 'none',
               border:'none', cursor:'pointer',
-              padding:'7px 14px', borderRadius:4,
+              borderRadius:4,
               transition:'all .2s',
             }}>
               {s}
@@ -156,11 +166,12 @@ function MainSite() {
 
           <button
             onClick={() => setTheme(t => t === 'dark' ? 'light' : 'dark')}
+            aria-label="Toggle theme"
             style={{
               fontFamily:"'JetBrains Mono',monospace", fontSize:10,
               background:'none', border:'1px solid var(--border)', borderRadius:100,
               padding:'6px 14px', cursor:'pointer', color:'var(--muted)',
-              marginLeft:4, transition:'all .2s',
+              marginLeft:4, transition:'all .2s', whiteSpace:'nowrap',
             }}
           >
             {dark ? '☀ Light' : '☾ Dark'}
@@ -174,8 +185,9 @@ function MainSite() {
       </div>
 
       <WorkSection      ref={workRef} />
-      <EducationSection ref={educationRef} />
+      <ProjectsSection  ref={projectsRef} />
       <SkillsSection    ref={skillsRef} />
+      <EducationSection ref={educationRef} />
       <LifeSection      ref={lifeRef} />
       <ContactSection   ref={contactRef} />
     </div>

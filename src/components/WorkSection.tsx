@@ -96,12 +96,26 @@ const PROJECTS = [
     org: 'NewVariable Inc',
     totalFeatures: 20,
     features: [
-      {
-        name: 'Agentic AI Workflows',
+           {
+        name: 'AI Chatbot & Tools',
         category: 'AI',
         effort: 97,
-        desc: 'Built 6 multi-step agentic workflows using LangChain and Mastra — automating financial data processing tasks that previously required manual user input across multiple screens.',
-        tags: ['LangChain', 'Mastra'],
+        desc: 'Built the finance chatbot with Mastra and tool calling. Users can create accounts, transactions, budgets and goals, and sync connected bank accounts, just by asking. Replies come with action cards.',
+        tags: ['Mastra', 'Tool Calling', 'LLM'],
+      },
+      {
+        name: '6 AI Workflows',
+        category: 'AI',
+        effort: 95,
+        desc: 'Bank statement parsing, transaction categorization, budget generation, receipt processing, receipt–transaction matching with a confidence score, and financial insight narratives.',
+        tags: ['Mastra', 'LangChain', 'AWS S3'],
+      },
+      {
+        name: 'AI Explain Cards & Plays',
+        category: 'AI',
+        effort: 88,
+        desc: '4 explain cards (net worth, transactions, income vs expense trend, assets vs liabilities). Plays let users save an AI reply as a reusable action and replay it without another LLM call.',
+        tags: ['Mastra', 'React'],
       },
       {
         name: 'Cross-Platform Mobile App',

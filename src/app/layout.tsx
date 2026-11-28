@@ -13,8 +13,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Khushi Trivedi — Portfolio",
-  description: "Welcome to my portfolio! I'm Khushi Trivedi, a passionate software developer with a love for crafting elegant solutions. Explore my projects, experience, and skills as you navigate through my work. Let's connect and create something amazing together!",
+  metadataBase: new URL('https://YOUR-PORTFOLIO-DOMAIN'),
+  title: 'Khushi Trivedi — Full Stack & AI Engineer',
+  description: 'Full-stack engineer building AI features: agents, LLM pipelines, and the React, Node and AWS stack around them. Open to remote roles.',
+  openGraph: { type: 'website', title: 'Khushi Trivedi — Full Stack & AI Engineer' },
+  twitter: { card: 'summary_large_image' },
 };
 
 export default function RootLayout({

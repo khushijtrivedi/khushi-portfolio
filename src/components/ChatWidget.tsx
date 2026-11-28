@@ -1,6 +1,7 @@
 'use client';
 import { useState, useRef, useEffect } from 'react';
 import { SITE_META } from './data';
+import ReactMarkdown from 'react-markdown';
 
 type Message = {
   role: 'user' | 'assistant';
@@ -142,6 +143,11 @@ export default function ChatWidget({ isOpen, onClose }: Props) {
             color: var(--text);
             border-radius: 16px 16px 16px 4px;
           }
+                      .chat-msg-ai p { margin: 0 0 8px; }
+          .chat-msg-ai p:last-child { margin-bottom: 0; }
+          .chat-msg-ai ul, .chat-msg-ai ol { margin: 4px 0 8px; padding-left: 18px; }
+          .chat-msg-ai li { margin-bottom: 4px; }
+          .chat-msg-ai strong { color: var(--gold); font-weight: 600; }
           .chat-input:focus { outline: none; }
           .chat-scroll::-webkit-scrollbar { width: 4px; }
           .chat-scroll::-webkit-scrollbar-track { background: transparent; }
@@ -258,7 +264,9 @@ export default function ChatWidget({ isOpen, onClose }: Props) {
                 fontFamily: "'DM Sans', sans-serif",
               }}
             >
-              {msg.content}
+                            {msg.role === 'assistant'
+                ? <ReactMarkdown>{msg.content}</ReactMarkdown>
+                : msg.content}
             </div>
           ))}
 

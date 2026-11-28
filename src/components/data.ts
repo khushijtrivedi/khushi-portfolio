@@ -2,8 +2,8 @@
 
 export const SITE_META = {
   name: 'Khushi Trivedi',
-  role: 'Full Stack Software Engineer',
-  roleShort: 'full stack engineer',
+  role: 'Full Stack & AI Engineer',
+  roleShort: 'full stack · ai engineer',
   location: 'Surat, Gujarat, India',
   email: 'khushi.trivedi.j@gmail.com',
   emailHref: 'mailto:khushi.trivedi.j@gmail.com',
@@ -11,31 +11,19 @@ export const SITE_META = {
   linkedinHref: 'https://linkedin.com/in/khushitrivedij',
   github: 'github.com/khushijtrivedi',
   githubHref: 'https://github.com/khushijtrivedi',
-  tagline: 'Building AI-powered SaaS applications.',
-  bio: `React · Next.js · TypeScript · LangChain · AWS · Mastra\nShipping features that real people use every day.\nMaster's from DAIICT · Agentic AI · Things that actually work.`,
+  tagline: 'I build AI features that actually ship.',
+  bio: `Agents, LLM pipelines, and the full stack around them.\nReact · Next.js · TypeScript · Node.js · Mastra · AWS\nM.Sc. IT from DAIICT · Open to remote roles.`,
   openToWork: true,
   footerQuip: 'built with ☕ yarn & way too many tabs open',
 } as const
 
-export const STAR_WARS_INTRO = {
-  episode: 'Episode I',
-  title: 'A New Engineer',
-  paragraphs: [
-    `I'm a Full Stack Engineer from Surat, Gujarat. I graduated from DAIICT with an M.Sc. in Information Technology and I build things that actually work.`,
-    `My stack: React, Next.js, TypeScript on the frontend. Node.js, microservices, AWS Lambda, S3, SQS on the back. LangChain and Mastra for the AI pieces.`,
-    `At NewVariable Inc. I helped take a SaaS from zero to paid — Stripe subscriptions, passkey auth, agentic workflows, a mobile app via Capacitor. 20+ features shipped. 8,000+ users.`,
-    `I'm looking for a team that moves fast, trusts engineers to own their work, and builds things that matter.`,
-  ],
-  highlightWords: ['Surat, Gujarat', 'React, Next.js, TypeScript', 'NewVariable Inc.'],
-} as const
-
 export const HERO_PILLS: { label: string; color: 'gold' | 'cream' | 'rust' }[] = [
   { label: 'React · Next.js · TS', color: 'gold' },
-  { label: 'LangChain · Mastra · LLMs', color: 'cream' },
+  { label: 'Mastra · LangChain · LLMs', color: 'cream' },
+  { label: 'Agents · Tool Calling', color: 'cream' },
+  { label: 'Node.js · PostgreSQL', color: 'rust' },
   { label: 'AWS S3 · Lambda · SQS', color: 'gold' },
-  { label: 'Agentic Workflows', color: 'cream' },
-  { label: 'Stripe · BetterAuth · 2FA', color: 'rust' },
-  { label: 'Node.js · Microservices', color: 'rust' },
+  { label: 'Stripe · BetterAuth', color: 'rust' },
 ]
 
 export const HERO_CTA = {
@@ -49,10 +37,11 @@ export const HERO_CTA = {
 
 export const SECTION_HEADERS = {
   work: { num: '01', title: 'The', em: 'Work', sub: 'Every career is a pour-over. Seed, grind, brew.' },
-  education: { num: '02', title: 'The', em: 'Foundation', sub: 'Where curiosity met structure.' },
+  projects: { num: '02', title: 'Side', em: 'Projects', sub: 'Things I built because I wanted them to exist.' },
   skills: { num: '03', title: 'The', em: 'Stack', sub: 'The tools I reach for. Earned through shipping, not just learning.' },
-  life: { num: '04', title: 'Beyond the', em: 'Code', sub: "What I do when I'm not at a keyboard shapes how I think when I am." },
-  contact: { num: '05', title: 'Find', em: 'Me', sub: '' },
+  education: { num: '04', title: 'The', em: 'Foundation', sub: 'Where curiosity met structure.' },
+  life: { num: '05', title: 'Beyond the', em: 'Code', sub: "What I do when I'm not at a keyboard shapes how I think when I am." },
+  contact: { num: '06', title: 'Find', em: 'Me', sub: '' },
   cta: {
     title: "Ask Me Anything",
     sub: `Curious about my experience, stack, or what I'm looking for? Chat with my AI assistant — it knows everything about my work.`,
@@ -97,9 +86,10 @@ export const JOBS = [
     color: '#c8813a',
     icon: '☕',
     bullets: [
-      'Developed and maintained 20+ features for a microservices-based finance SaaS using React and Next.js',
-      'Designed 6 agentic AI workflows using LangChain and Mastra for automated multi-step financial data processing',
-      'Built 3 major modules from scratch: recurring transactions, goal tracking, and a rule-based automation engine',
+           'Built the AI chatbot of a finance SaaS with Mastra: tools to create accounts, transactions, budgets and goals, and to sync connected bank accounts',
+      'Built 6 AI workflows: bank statement parsing, transaction categorization, budget generation, receipt processing, receipt–transaction matching with a confidence score, and financial insight narratives',
+      'Built 4 AI "explain" cards: net worth, transactions, income vs expense trends, and assets vs liabilities',
+      'Built "plays": save any AI reply as a reusable action and replay it later through a validated action registry, with no extra LLM calls',     'Built 3 major modules from scratch: recurring transactions, goal tracking, and a rule-based automation engine',
       'Shipped a cross-platform mobile app using Capacitor, extending the SaaS to mobile users',
       'Migrated auth to BetterAuth — passkey login, 2FA, multi-session support across user tiers',
       'Integrated AWS S3, SQS, and Lambda for document storage and async processing',
@@ -107,6 +97,65 @@ export const JOBS = [
   },
 ]
 
+export const SIDE_PROJECTS: {
+  name: string
+  oneLiner: string
+  status: string
+  why: string
+  points: string[]
+  next: string[]
+  tags: string[]
+  links: { label: string; href: string }[]
+  icon: string
+}[] = [
+  {
+    name: 'Smriti',
+    icon: '🧶',
+    status: 'Live',
+    oneLiner: 'Paste a crochet pattern, see it in 3D.',
+    why: 'Written crochet patterns are hard to picture until you have already made the thing. Smriti turns pattern text into a 3D model you can rotate and build round by round.',
+    points: [
+      'Custom pattern parser (Peggy grammar) that checks stitch counts for every round, including foundation and turning chains',
+      'Three.js viewer that places stitches by real stitch heights (sc, hdc, dc), flat or in the round',
+      'Multi-part patterns assemble into one model, e.g. a flower from its centre, 5 petals and 2 leaves',
+      'Step-by-step mode, paste or upload a pattern, dark and light themes',
+    ],
+    next: [
+      'AI pattern import: an LLM converts messy pattern text, the parser validates it and asks for a retry if wrong, with caching, cheap-model-first routing and a small eval set to measure accuracy',
+      'Pattern checker that highlights the exact round with the wrong stitch count in 3D',
+      'Save and share patterns by link, with a Node + PostgreSQL backend',
+      'Deployed on AWS (App Runner, RDS, S3 + CloudFront) with Docker, GitHub Actions and CloudWatch',
+    ],
+    tags: ['React', 'TypeScript', 'Three.js', 'react-three-fiber', 'Peggy', 'Vite'],
+    links: [
+      { label: 'Live', href: 'https://smriti-by-you.vercel.app' },
+      { label: 'GitHub', href: 'https://github.com/khushijtrivedi/smriti' },
+    ],
+  },
+  {
+    name: 'Jabeda',
+    icon: '📬',
+    status: 'Chrome extension',
+    oneLiner: 'A job tracker that fills itself in.',
+    why: 'Job trackers already exist, but the useful parts (automatic tracking, email updates) are usually paid. Jabeda does it for free, with the data in your own Google Sheet.',
+    points: [
+      'Reads Gmail and detects applied, interview and rejected emails, including cold emails you sent',
+      'Re-checks older emails when detection rules improve, and retries unclear ones for 14 days',
+      'Auto-saves applications from job sites like YC Work at a Startup',
+      'Writes everything to your own styled Google Sheet with status dropdowns, colours and a remote / hybrid / on-site column',
+    ],
+    next: [
+      'Dashboard tab in the Sheet: response rate, interview rate, funnel and response rate by source, as charts and plain-text insights',
+      'WhatsApp alerts for interview emails and a weekly summary',
+      'Event-driven sync on AWS (Gmail push → API Gateway → SQS → Lambda), so it works with the laptop closed',
+      'Event history in DynamoDB, exported to S3 as Parquet and queried with Athena, all deployed with Terraform',
+    ],
+    tags: ['TypeScript', 'WXT', 'Chrome MV3', 'Gmail API', 'Sheets API', 'OAuth'],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/khushijtrivedi/jabeda' },
+    ],
+  },
+]
 export const EDUCATION = [
   {
     degree: 'Master of Computer Science',
@@ -127,13 +176,13 @@ export const EDUCATION = [
 ]
 
 export const SKILL_GROUPS = [
-  { category: 'Frontend', icon: '🖼️', skills: ['React.js', 'Next.js', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3'] },
+  { category: 'Frontend', icon: '🖼️', skills: ['React.js', 'Next.js', 'TypeScript', 'JavaScript', 'Three.js', 'HTML5', 'CSS3'] },
   { category: 'Backend', icon: '⚙️', skills: ['Node.js', 'REST APIs', 'Microservices', 'Flask', 'Python'] },
-  { category: 'AI & LLM', icon: '🤖', skills: ['LangChain', 'Mastra', 'LLM Integrations', 'Agentic Workflows', 'Prompt Engineering'] },
-  { category: 'Database', icon: '🗄️', skills: ['MySQL', 'SQL'] },
-  { category: 'Cloud & DevOps', icon: '☁️', skills: ['AWS S3', 'AWS Lambda', 'AWS SQS', 'Serverless', 'Docker', 'Capacitor'] },
+  { category: 'AI & LLM', icon: '🤖', skills: ['Mastra', 'LangChain', 'Tool Calling', 'Agentic Workflows', 'Prompt Engineering', 'Gemini API'] },
+  { category: 'Database', icon: '🗄️', skills: ['PostgreSQL', 'Prisma', 'MySQL', 'SQL'] },
+  { category: 'Cloud & DevOps', icon: '☁️', skills: ['AWS S3', 'AWS Lambda', 'AWS SQS', 'Serverless', 'Docker', 'Vercel'] },
   { category: 'Auth & Payments', icon: '🔐', skills: ['BetterAuth', 'Passkey', '2FA', 'Stripe API'] },
-  { category: 'Tools', icon: '🛠️', skills: ['Git', 'GitHub'] },
+  { category: 'Tools', icon: '🛠️', skills: ['Git', 'GitHub', 'Chrome Extensions (MV3)', 'Google APIs'] },
 ]
 
 export const HOBBIES = [

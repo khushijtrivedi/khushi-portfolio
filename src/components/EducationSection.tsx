@@ -1,24 +1,6 @@
 'use client';
 import { forwardRef } from 'react';
-
-const EDUCATION = [
-  {
-    degree: 'Master of Computer Science',
-    field: 'Information Technology',
-    school: 'DAIICT, Gandhinagar',
-    period: 'Aug 2023 – May 2025',
-    icon: '🎓',
-    highlight: 'M.Sc. IT',
-  },
-  {
-    degree: 'Bachelor of Computer Science',
-    field: 'Information Technology',
-    school: 'VNSGU, Surat',
-    period: 'Aug 2020 – May 2023',
-    icon: '📚',
-    highlight: 'B.Sc. IT',
-  },
-];
+import { EDUCATION, SECTION_HEADERS } from './data';
 
 const EducationSection = forwardRef<HTMLElement>((_, ref) => (
   <section
@@ -31,7 +13,7 @@ const EducationSection = forwardRef<HTMLElement>((_, ref) => (
         fontFamily: "'JetBrains Mono', monospace",
         fontSize: 10, letterSpacing: '3px',
         color: 'var(--gold)', opacity: 0.8,
-      }}>02</span>
+      }}>{SECTION_HEADERS.education.num}</span>
 
       <h2 style={{
         fontFamily: "'Playfair Display', serif",

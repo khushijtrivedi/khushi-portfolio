@@ -1,10 +1,31 @@
 import { ImageResponse } from 'next/og';
-import { SITE_META, HERO_PILLS } from '../components/data'
+import { SITE_META, SIDE_PROJECTS } from '../components/data';
 
 export const runtime = 'edge';
 export const alt = `${SITE_META.name} — ${SITE_META.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
+
+const BG = '#f5ede2';
+const TEXT = '#1e0f04';
+const MUTED = '#6b4a33';
+const GOLD = '#c8813a';
+const CARD = '#ffffff';
+
+const WORK = [
+    {
+    label: 'Fintech SaaS · AI layer',
+    title: 'AI chatbot + 6 AI workflows',
+    desc: 'Statement parsing, categorization, budgets, receipt matching, insight narratives. Chatbot creates accounts, budgets and goals.',
+  },
+  {
+    label: 'flask.io · Live',
+    title: 'Live SaaS, 8,000+ users',
+    desc: 'AI to-do app: turns a request into a task list. Built the Stripe subscriptions that took it paid.',
+  },
+];
+
+const SIDE = SIDE_PROJECTS.map(p => `${p.name}: ${p.oneLiner}`);
 
 export default function Image() {
   return new ImageResponse(
@@ -14,93 +35,100 @@ export default function Image() {
           width: '100%',
           height: '100%',
           display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          background: '#0e0c0a',
-          position: 'relative',
-          padding: '0 80px',
+          background: BG,
+          padding: '52px 60px',
+          gap: 40,
         }}
       >
-        {/* Radial glow */}
-        <div style={{
-          position: 'absolute',
-          width: 700, height: 700,
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(200,129,58,0.12) 0%, transparent 70%)',
-          top: '50%', left: '50%',
-          transform: 'translate(-50%, -50%)',
-          display: 'flex',
-        }} />
-
-        {/* Role tag */}
-        <div style={{
-          display: 'flex', alignItems: 'center', gap: 14, marginBottom: 28,
-          fontFamily: 'monospace', fontSize: 13,
-          letterSpacing: 6, textTransform: 'uppercase', color: '#c8813a',
-        }}>
-          <div style={{ width: 44, height: 1, background: '#c8813a', opacity: 0.3, display: 'flex' }} />
-          {SITE_META.roleShort}
-          <div style={{ width: 44, height: 1, background: '#c8813a', opacity: 0.3, display: 'flex' }} />
-        </div>
-
-        {/* Name */}
-        <div style={{
-          display: 'flex', alignItems: 'baseline', gap: 20,
-          marginBottom: 18,
-        }}>
-          <span style={{
-            fontFamily: 'serif', fontWeight: 900,
-            fontSize: 108, color: '#f5ede0', letterSpacing: -3, lineHeight: 1,
-          }}>
-            {SITE_META.name.split(' ')[0]}
-          </span>
-          <span style={{
-            fontFamily: 'serif', fontWeight: 900, fontStyle: 'italic',
-            fontSize: 108, color: '#c8813a', letterSpacing: -3, lineHeight: 1,
-          }}>
-            {SITE_META.name.split(' ')[1]}
-          </span>
-        </div>
-
-        {/* Tagline */}
-        <div style={{
-          fontFamily: 'serif', fontStyle: 'italic',
-          fontSize: 22, color: '#c8a97a', opacity: 0.75,
-          marginBottom: 36,
-        }}>
-          {SITE_META.tagline}
-        </div>
-
-        {/* Pills */}
-        <div style={{
-          display: 'flex', flexWrap: 'wrap', gap: 10,
-          justifyContent: 'center', maxWidth: 800,
-        }}>
-          {HERO_PILLS.map(({ label }) => (
-            <div key={label} style={{
+        {/* Left: who + what role */}
+        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', width: 600 }}>
+          <div style={{ display: 'flex', flexDirection: 'column' }}>
+            <div style={{
               display: 'flex',
-              fontFamily: 'monospace', fontSize: 11,
-              letterSpacing: 2, textTransform: 'uppercase',
-              padding: '7px 18px', borderRadius: 100,
-              border: '1px solid rgba(200,129,58,0.45)',
-              color: '#c8813a',
+              fontSize: 28, fontWeight: 700, color: MUTED, marginBottom: 14,
             }}>
-              {label}
+              {SITE_META.name}
+            </div>
+
+            <div style={{
+              display: 'flex', flexDirection: 'column',
+              fontSize: 66, fontWeight: 900, color: TEXT,
+              lineHeight: 1.02, letterSpacing: -2,
+            }}>
+              <span>Full Stack &</span>
+              <span style={{ color: GOLD }}>AI Engineer</span>
+            </div>
+
+            <div style={{
+              display: 'flex',
+              fontSize: 23, color: MUTED, marginTop: 20, lineHeight: 1.4,
+            }}>
+              I build AI features that actually ship: agents, LLM pipelines and the React, Node and AWS stack around them.
+            </div>
+          </div>
+
+          {/* Open to */}
+          <div style={{
+            display: 'flex', alignItems: 'center', gap: 14,
+            background: TEXT, color: BG,
+            borderRadius: 100, padding: '14px 24px',
+            fontSize: 20, fontWeight: 700, alignSelf: 'flex-start', marginTop: 34,
+          }}>
+            <div style={{ display: 'flex', width: 14, height: 14, borderRadius: 7, background: '#4caf50' }} />
+            <span>Open to full-stack & AI roles · Remote / India</span>
+          </div>
+        </div>
+
+        {/* Right: main work first */}
+        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 16, width: 440 }}>
+          {WORK.map(w => (
+            <div
+              key={w.title}
+              style={{
+                display: 'flex', flexDirection: 'column',
+                background: CARD,
+                border: `2px solid ${GOLD}33`,
+                borderLeft: `8px solid ${GOLD}`,
+                borderRadius: 18,
+                padding: '16px 22px',
+              }}
+            >
+              <div style={{
+                display: 'flex',
+                fontSize: 13, letterSpacing: 3, textTransform: 'uppercase',
+                color: GOLD, fontWeight: 700, marginBottom: 6,
+              }}>
+                {w.label}
+              </div>
+              <div style={{ display: 'flex', fontSize: 26, fontWeight: 800, color: TEXT, marginBottom: 4 }}>
+                {w.title}
+              </div>
+              <div style={{ display: 'flex', fontSize: 18, color: MUTED, lineHeight: 1.35 }}>
+                {w.desc}
+              </div>
             </div>
           ))}
-        </div>
 
-        {/* Open to work */}
-        <div style={{
-          position: 'absolute', bottom: 36,
-          display: 'flex', alignItems: 'center', gap: 8,
-          fontFamily: 'monospace', fontSize: 11,
-          letterSpacing: 4, textTransform: 'uppercase',
-          color: '#c8813a', opacity: 0.55,
-        }}>
-          <div style={{ width: 7, height: 7, borderRadius: '50%', background: '#4caf50', display: 'flex' }} />
-          currently open to new roles
+          {/* Side projects, one small card */}
+          <div style={{
+            display: 'flex', flexDirection: 'column',
+            border: `2px dashed ${GOLD}66`,
+            borderRadius: 18,
+            padding: '12px 22px',
+          }}>
+            <div style={{
+              display: 'flex',
+              fontSize: 13, letterSpacing: 3, textTransform: 'uppercase',
+              color: GOLD, fontWeight: 700, marginBottom: 4,
+            }}>
+              Side projects
+            </div>
+            {SIDE.map(line => (
+              <div key={line} style={{ display: 'flex', fontSize: 17, color: MUTED, lineHeight: 1.4 }}>
+                {line}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     ),

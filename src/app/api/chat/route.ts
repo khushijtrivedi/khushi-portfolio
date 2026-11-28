@@ -21,9 +21,13 @@ export async function POST(req: NextRequest) {
         { status: 400 },
       );
     }
+    if (lastMsg.content.length > 500) {
+      return NextResponse.json({ error: 'Message is too long.' }, { status: 400 });
+    }
+    const recent = messages.slice(-10);
 
     // ── Delegate to Gemini service ────────────────────────────────────────────
-    const reply = await getGeminiReply(messages);
+    const reply = await getGeminiReply(recent);
     return NextResponse.json({ reply });
 
   } catch (err) {
